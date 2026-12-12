@@ -197,6 +197,7 @@
     @keyframes marquee-ltr { from { transform: translateX(calc(-1 * (var(--marquee-set-width, 836px) + var(--marquee-gap)))); } to { transform: translateX(0); } }
 
     /* ── SERVICES / WHAT I OFFER — four blocks like the hand-drawn guide ── */
+    .white-space { background: var(--white); width: 100%; height: clamp(140px, 22vh, 260px); }
     .services { background: #F6EAD9; padding-top: 1.5rem; }
     .services-intro { text-align: center; margin-bottom: 4rem; }
     .services-intro .section-heading { color: var(--white); text-shadow: 0 2px 3px rgba(94, 83, 67, 0.3), 0 5px 10px rgba(94, 83, 67, 0.15); }
@@ -421,6 +422,9 @@
     <a class="about-cta" href="#contact">Let's work together &rarr;</a>
   </div>
 </section>
+
+<!-- plain white breathing space above Work Samples -->
+<section class="white-space" aria-hidden="true"></section>
 
 <!-- SERVICES / WHAT I OFFER — blocks per the hand-drawn guide -->
 <section class="services" id="services">
