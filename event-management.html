@@ -127,7 +127,7 @@
     HOW TO ADD CONTENT
     Duplicate one <div class="content-card">…</div> block below for each new piece.
     1. Inside .content-media, replace the placeholder <p class="content-media-label"> with
-       an <img src="assets/img/your-file.jpg" alt="..."> or <video src="assets/video/your-file.mp4" autoplay loop muted playsinline></video>
+       an <img src="assets/img/your-file.jpg" alt="..."> or <video src="assets/video/your-file.mp4" data-autoplay preload="none" loop muted playsinline></video>
     2. Set .content-platform to the event or context.
     3. Set .content-caption to a short description of the piece.
   -->
@@ -287,5 +287,18 @@
 })();
 </script>
 
+<script>
+/* ── Videos: only download and play the ones near the screen, pause the rest ── */
+{
+  const vids = document.querySelectorAll('video[data-autoplay]');
+  const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
+  if ('IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver(entries => {
+      for (const e of entries) e.isIntersecting ? play(e.target) : e.target.pause();
+    }, { rootMargin: '200px 0px' });
+    vids.forEach(v => videoObserver.observe(v));
+  } else vids.forEach(play);
+}
+</script>
 </body>
 </html>
