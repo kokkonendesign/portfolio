@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Event &amp; Project Management — Katariina Kokkonen</title>
@@ -112,6 +113,13 @@
       .content-grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
       .carousel { --cw-visible: 1; max-width: 360px; }
     }
+      /* ── site-wide type, matching the white teaser sections: condensed Archivo headings + Archivo body ── */
+    body, button, input, textarea, select, .pill { font-family: 'Archivo', 'KK Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-stretch: 88%; font-variation-settings: 'wdth' 88; }
+    body { font-weight: 500; }
+    .display, .section-heading, .contact-heading, .case-title, .trusted-heading, .repo-name, .page-title, .content-section-heading, .howto h2, .mobile-menu a, .footer-tag {
+      font-family: 'Archivo', 'KK Sans', 'Arial Narrow', sans-serif; font-weight: 900; font-stretch: 62%; font-variation-settings: 'wdth' 62;
+      text-transform: uppercase; letter-spacing: -0.02em; word-spacing: 0.14em; line-height: 0.95; }
+    h3 { font-family: 'Archivo', 'KK Sans', sans-serif; font-weight: 600; font-variation-settings: 'wdth' 88; }
   </style>
 </head>
 <body>
