@@ -127,6 +127,14 @@
     .about-text .section-heading { font-family: 'Archivo', 'KK Sans', 'Arial Narrow', sans-serif; font-weight: 900; font-stretch: 62%; font-variation-settings: 'wdth' 62; text-transform: uppercase; font-size: clamp(3rem, 6.2vw, 5.8rem); line-height: 0.84; letter-spacing: -0.035em; word-spacing: 0.14em; margin-bottom: 2rem; }
     .about-text .about-pitch { font-family: 'Archivo', 'KK Sans', sans-serif; font-weight: 600; font-stretch: 88%; font-variation-settings: 'wdth' 88; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.2; letter-spacing: -0.015em; }
     .about-text .about-sub { font-family: 'Archivo', 'KK Sans', sans-serif; font-weight: 500; font-stretch: 88%; font-variation-settings: 'wdth' 88; font-size: clamp(1.1rem, 1.5vw, 1.3rem); letter-spacing: 0; }
+    /* hand-drawn pencil circle around "Stuck" */
+    .about-text .scribble { position: relative; display: inline-block; font: inherit; font-variation-settings: inherit; letter-spacing: inherit; }
+    .scribble-ring { position: absolute; left: -14%; top: -22%; width: 128%; height: 140%; overflow: visible; pointer-events: none; }
+    .scribble-ring path { fill: none; stroke: var(--taupe); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 0.85;
+      stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .reveal.visible .scribble-ring path, .scribble-ring.drawn path { animation: scribble-draw 1.1s cubic-bezier(0.6,0,0.3,1) 0.5s forwards; }
+    @keyframes scribble-draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .scribble-ring path { stroke-dashoffset: 0; animation: none !important; } }
     @media (max-width: 900px) { .about-text { grid-template-columns: minmax(0, 1fr); } .about-text .about-offers { grid-column: 1; grid-row: auto; margin-top: 2.4rem; } }
     /* the whole pitch is set in the heading font, short and service-first */
     .about-text, .about-text * { font-family: 'KK Display', Georgia, 'Times New Roman', serif; font-weight: 400; }
@@ -381,7 +389,7 @@
 <!-- ABOUT — copied verbatim from the Canva site, photos included -->
 <section class="about" id="about">
   <div class="about-text reveal">
-    <h1 class="section-heading">Stuck with your<br />marketing projects?</h1>
+    <h1 class="section-heading"><span class="scribble">Stuck<svg class="scribble-ring" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 20 C 70 4, 150 4, 186 26 C 204 40, 194 70, 150 80 C 105 90, 40 86, 14 66 C -4 50, 8 26, 44 16 C 70 9, 110 8, 132 12"/></svg></span> with your<br />marketing projects?</h1>
     <p class="about-pitch">I turn your marketing wishes into finished work: on time, on brand and ready to share.</p>
     <p class="about-sub">7+ years of experience in various complex industries.</p>
     <ul class="about-offers">
