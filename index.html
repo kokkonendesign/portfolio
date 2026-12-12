@@ -164,9 +164,9 @@
     /* ── GITHUB PROJECTS — swipeable deck of pinned repositories ── */
     .projects { background: var(--white); text-align: center; padding-top: 7rem; padding-bottom: 6rem; overflow: hidden; }
     .projects-intro p { color: var(--muted); font-size: 1.02rem; max-width: 34rem; margin: 0 auto; line-height: 1.7; }
-    .deck { position: relative; width: min(360px, 84vw); height: 440px; margin: 3.5rem auto 0; touch-action: pan-y; perspective: 1200px; }
+    .deck { position: relative; width: min(290px, 76vw); height: 360px; margin: 3rem auto 0; touch-action: pan-y; perspective: 1200px; }
     .repo-card { position: absolute; inset: 0; display: flex; flex-direction: column; text-align: left; text-decoration: none;
-      border-radius: 28px; padding: 2rem 1.9rem 1.7rem; color: var(--taupe); background: var(--c, var(--teal));
+      border-radius: 24px; padding: 1.6rem 1.5rem 1.4rem; color: var(--taupe); background: var(--c, var(--teal));
       box-shadow: 0 14px 30px rgba(94,83,67,0.18), 0 2px 6px rgba(94,83,67,0.12);
       transform-origin: 50% 100%; user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
       transition: transform 0.45s cubic-bezier(0.2,0.8,0.2,1), opacity 0.45s, filter 0.45s; will-change: transform; }
@@ -176,15 +176,15 @@
     .repo-card:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
     .repo-card::after { content: ''; position: absolute; inset: 14px; border-radius: 18px; border: 2px dashed rgba(94,83,67,0.18); pointer-events: none; }
     .repo-num { font-size: 0.85rem; font-weight: 700; opacity: 0.7; }
-    .repo-owner { font-size: 0.85rem; margin-top: 2.2rem; opacity: 0.8; }
-    .repo-name { font-family: 'KK Display', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.05; margin-top: 0.3rem; overflow-wrap: anywhere; }
-    .repo-desc { font-size: 1rem; line-height: 1.6; margin-top: 1.2rem; flex: 1; }
+    .repo-owner { font-size: 0.8rem; margin-top: 1.6rem; opacity: 0.8; }
+    .repo-name { font-family: 'KK Display', Georgia, serif; font-weight: 400; font-size: clamp(1.7rem, 6vw, 2.1rem); line-height: 1.05; margin-top: 0.3rem; overflow-wrap: anywhere; }
+    .repo-desc { font-size: 0.92rem; line-height: 1.55; margin-top: 0.9rem; flex: 1; }
     .repo-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
     .repo-lang { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 700; }
     .repo-lang i { width: 12px; height: 12px; border-radius: 50%; background: var(--l, var(--taupe)); box-shadow: 0 0 0 2px rgba(255,255,255,0.7); }
-    .repo-go { background: var(--white); color: var(--taupe); font-weight: 700; font-size: 0.88rem; padding: 0.6rem 1.2rem; border-radius: 999px; box-shadow: 0 4px 10px rgba(94,83,67,0.2); }
-    .repo-gh { position: absolute; top: 1.8rem; right: 1.8rem; width: 34px; height: 34px; fill: var(--taupe); opacity: 0.85; }
-    .deck-controls { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 1.4rem; margin-top: 5rem; }
+    .repo-go { background: var(--white); color: var(--taupe); font-weight: 700; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 999px; box-shadow: 0 4px 10px rgba(94,83,67,0.2); }
+    .repo-gh { position: absolute; top: 1.4rem; right: 1.4rem; width: 28px; height: 28px; fill: var(--taupe); opacity: 0.85; }
+    .deck-controls { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 1.4rem; margin-top: 4.2rem; }
     .deck-btn { width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer; background: var(--yellow); color: var(--taupe); font-size: 1.4rem; font-weight: 700;
       box-shadow: 0 4px 10px rgba(94,83,67,0.25); transition: transform 0.15s, box-shadow 0.15s; }
     .deck-btn:hover { transform: translateY(2px); box-shadow: 0 2px 6px rgba(94,83,67,0.22); }
@@ -193,7 +193,7 @@
     .deck-hint { font-size: 0.85rem; color: var(--muted); margin-top: 1.2rem; }
     .projects-all { margin-top: 2.2rem; }
     @media (prefers-reduced-motion: reduce) { .repo-card { transition: opacity 0.2s; } }
-    @media (max-width: 560px) { .deck { height: 420px; } .repo-card { padding: 1.7rem 1.5rem 1.5rem; } }
+    @media (max-width: 560px) { .deck { height: 350px; } .repo-card { padding: 1.4rem 1.3rem 1.3rem; } }
 
     /* ── CERTIFICATES ── */
     .certificates { background: var(--white); text-align: center; padding-top: 1.6rem; padding-bottom: 1.6rem; }
