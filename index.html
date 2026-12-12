@@ -119,8 +119,16 @@
     .about-sub { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--muted); margin-top: 1.4rem; max-width: 30rem; }
     .about-offers { list-style: none; margin-top: 2.4rem; border-top: 1px solid #E6E0D6; max-width: 32rem; }
     .about-offers a { display: flex; align-items: baseline; gap: 1.2rem; padding: 1rem 0.4rem; border-bottom: 1px solid #E6E0D6; color: var(--taupe); text-decoration: none; font-size: clamp(1.15rem, 1.7vw, 1.4rem); transition: color 0.2s, padding 0.2s, background 0.2s; }
-    .about-offers a:hover, .about-offers a:focus-visible { color: var(--cyan); padding-left: 1rem; background: var(--teal-tint); outline: none; }
+    .about-offers li:hover > a, .about-offers a:focus-visible { color: var(--cyan); padding-left: 1rem; background: var(--teal-tint); outline: none; }
     .about-offers span { font-size: 0.95rem; color: var(--cyan); min-width: 1.6rem; }
+    .about-desc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+    .about-desc > p { overflow: hidden; font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.55; color: var(--gray); padding: 0 0.4rem 0 3.2rem; }
+    .about-offers li:hover .about-desc, .about-offers li:focus-within .about-desc { grid-template-rows: 1fr; }
+    .about-offers li:hover .about-desc > p, .about-offers li:focus-within .about-desc > p { padding-top: 0.9rem; padding-bottom: 1.2rem; }
+    .about-offers li { border-bottom: 1px solid #E6E0D6; }
+    .about-offers li a { border-bottom: none; }
+    @media (hover: none) { .about-desc { grid-template-rows: 1fr; } .about-desc > p { padding-bottom: 1rem; } }
+    @media (prefers-reduced-motion: reduce) { .about-desc { transition: none; } }
     .about-cta { display: inline-block; margin-top: 2.2rem; font-size: 1.35rem; color: var(--cyan); text-decoration: none; border-bottom: 2px solid var(--yellow); padding-bottom: 2px; transition: border-color 0.2s; }
     .about-cta:hover { border-bottom-color: var(--cyan); }
     .about-media { position: relative; margin-bottom: 1rem; }
@@ -355,9 +363,9 @@
     <p class="about-pitch">I turn your marketing plans into finished work: on time, on brand and ready to share.</p>
     <p class="about-sub">7+ years of experience in various complex industries.</p>
     <ul class="about-offers">
-      <li><a href="#sample-social"><span>01</span>Social Media and Content Planning</a></li>
-      <li><a href="#sample-projects"><span>02</span>Project Coordination</a></li>
-      <li><a href="#sample-content"><span>03</span>Content &amp; Digital Operations Management</a></li>
+      <li><a href="#sample-social"><span>01</span>Social Media and Content Planning</a><div class="about-desc"><p>Social media content I plan, design and publish: campaigns, organic posts and behind-the-scenes work across platforms.</p></div></li>
+      <li><a href="#sample-projects"><span>02</span>Project Coordination</a><div class="about-desc"><p>Multiple years of Project Management experience mainly on B2B tech companies. Understanding of complex compliance processes in international cross-country matrix organisations.</p></div></li>
+      <li><a href="#sample-content"><span>03</span>Content &amp; Digital Operations Management</a><div class="about-desc"><p>Need help with Content Management, branding or graphic design for campaigns? I have experience of content creation from print/digital advertisement delegating, campaign asset support, website content creation (articles, ads, banners) and social media content.</p></div></li>
     </ul>
     <a class="about-cta" href="#contact">Let's work together &rarr;</a>
   </div>
