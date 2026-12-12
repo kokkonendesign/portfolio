@@ -136,7 +136,8 @@
     @media (prefers-reduced-motion: reduce) { .scribble-ring path { stroke-dashoffset: 0; animation: none !important; } }
     .about-text .about-offers a, .about-text .about-offers span, .about-text .about-desc p { font-family: 'Archivo', 'KK Sans', sans-serif; font-weight: 500; font-stretch: 88%; font-variation-settings: 'wdth' 88; letter-spacing: 0; }
     /* ── drifting dandelion seeds, like ones that fell from the hero's dandelion ── */
-    .about { position: relative; }
+    .about { position: relative; background: var(--teal); box-shadow: 0 0 0 100vmax var(--teal); clip-path: inset(0 -100vmax); }
+    .about-text .section-heading { color: var(--white); }
     .about-seeds { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
     .about-text { position: relative; z-index: 1; }
     .seed-float { position: absolute; display: block; }
