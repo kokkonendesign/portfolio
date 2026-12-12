@@ -161,6 +161,40 @@
     .service-name { font-size: 1.12rem; font-weight: 400; color: var(--gray); margin: 1.6rem 0 0; line-height: 1.35; }
     .service-block .pill { font-size: 0.9rem; padding: 0.62rem 1.9rem; margin-top: 1.6rem; }
 
+    /* ── GITHUB PROJECTS — swipeable deck of pinned repositories ── */
+    .projects { background: var(--white); text-align: center; padding-top: 7rem; padding-bottom: 6rem; overflow: hidden; }
+    .projects-intro p { color: var(--muted); font-size: 1.02rem; max-width: 34rem; margin: 0 auto; line-height: 1.7; }
+    .deck { position: relative; width: min(360px, 84vw); height: 440px; margin: 3.5rem auto 0; touch-action: pan-y; perspective: 1200px; }
+    .repo-card { position: absolute; inset: 0; display: flex; flex-direction: column; text-align: left; text-decoration: none;
+      border-radius: 28px; padding: 2rem 1.9rem 1.7rem; color: var(--taupe); background: var(--c, var(--teal));
+      box-shadow: 0 14px 30px rgba(94,83,67,0.18), 0 2px 6px rgba(94,83,67,0.12);
+      transform-origin: 50% 100%; user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
+      transition: transform 0.45s cubic-bezier(0.2,0.8,0.2,1), opacity 0.45s, filter 0.45s; will-change: transform; }
+    .repo-card.dragging { transition: none; cursor: grabbing; }
+    .repo-card.top { cursor: grab; }
+    .repo-card:not(.top) { pointer-events: none; }
+    .repo-card:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .repo-card::after { content: ''; position: absolute; inset: 14px; border-radius: 18px; border: 2px dashed rgba(94,83,67,0.18); pointer-events: none; }
+    .repo-num { font-size: 0.85rem; font-weight: 700; opacity: 0.7; }
+    .repo-owner { font-size: 0.85rem; margin-top: 2.2rem; opacity: 0.8; }
+    .repo-name { font-family: 'KK Display', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.05; margin-top: 0.3rem; overflow-wrap: anywhere; }
+    .repo-desc { font-size: 1rem; line-height: 1.6; margin-top: 1.2rem; flex: 1; }
+    .repo-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .repo-lang { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 700; }
+    .repo-lang i { width: 12px; height: 12px; border-radius: 50%; background: var(--l, var(--taupe)); box-shadow: 0 0 0 2px rgba(255,255,255,0.7); }
+    .repo-go { background: var(--white); color: var(--taupe); font-weight: 700; font-size: 0.88rem; padding: 0.6rem 1.2rem; border-radius: 999px; box-shadow: 0 4px 10px rgba(94,83,67,0.2); }
+    .repo-gh { position: absolute; top: 1.8rem; right: 1.8rem; width: 34px; height: 34px; fill: var(--taupe); opacity: 0.85; }
+    .deck-controls { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 1.4rem; margin-top: 5rem; }
+    .deck-btn { width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer; background: var(--yellow); color: var(--taupe); font-size: 1.4rem; font-weight: 700;
+      box-shadow: 0 4px 10px rgba(94,83,67,0.25); transition: transform 0.15s, box-shadow 0.15s; }
+    .deck-btn:hover { transform: translateY(2px); box-shadow: 0 2px 6px rgba(94,83,67,0.22); }
+    .deck-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .deck-count { font-size: 0.95rem; font-weight: 700; color: var(--taupe); min-width: 4.5rem; }
+    .deck-hint { font-size: 0.85rem; color: var(--muted); margin-top: 1.2rem; }
+    .projects-all { margin-top: 2.2rem; }
+    @media (prefers-reduced-motion: reduce) { .repo-card { transition: opacity 0.2s; } }
+    @media (max-width: 560px) { .deck { height: 420px; } .repo-card { padding: 1.7rem 1.5rem 1.5rem; } }
+
     /* ── CERTIFICATES ── */
     .certificates { background: var(--white); text-align: center; padding-top: 1.6rem; padding-bottom: 1.6rem; }
     .cert-grid { display: flex; justify-content: center; gap: 1.4rem; flex-wrap: wrap; margin-top: 0.9rem; }
@@ -357,6 +391,24 @@
     </div>
   </div>
 </section>
+
+<!-- GITHUB PROJECTS — pinned repositories as a swipeable deck of cards.
+     To change the cards, edit the `repos` list in the "GitHub deck" script near the end of this file. -->
+<section class="projects" id="projects">
+  <div class="projects-intro reveal">
+    <h2 class="section-heading">GitHub Projects</h2>
+    <p>Things I've built, many of them at hackathons. Swipe through the deck and tap a card to read more on GitHub.</p>
+  </div>
+  <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Pinned GitHub repositories"></div>
+  <div class="deck-controls">
+    <button class="deck-btn" type="button" id="deck-prev" aria-label="Previous project">&larr;</button>
+    <span class="deck-count" id="deck-count" aria-live="polite">1 / 6</span>
+    <button class="deck-btn" type="button" id="deck-next" aria-label="Next project">&rarr;</button>
+  </div>
+  <p class="deck-hint">Drag the top card sideways, or use the arrows.</p>
+  <a class="pill pill-babyblue projects-all" href="https://github.com/kokkonendesign" target="_blank" rel="noopener">All projects on GitHub</a>
+</section>
+
 
 <!-- TRUSTED BY — company logos scrolling left to right -->
 <section class="trusted" aria-label="Companies I have worked with">
@@ -625,6 +677,128 @@ function closeMobile() { document.getElementById('mobileMenu').classList.remove(
     }, { rootMargin: '200px 0px' });
     vids.forEach(v => videoObserver.observe(v));
   } else vids.forEach(play);
+}
+</script>
+<script>
+/* ── GitHub deck: pinned repositories as a stack of cards. Drag the top card sideways (or use the
+   arrows / arrow keys) and it folds away to the back of the deck; tap it to open the repo on GitHub. ── */
+{
+  const repos = [
+    { owner: 'sinceai-lab',    name: 'briefing-transcriber', desc: 'ElevenLabs briefing transcriber used during the hackathon.', lang: 'HTML',       url: 'https://github.com/sinceai-lab/briefing-transcriber' },
+    { owner: 'kokkonendesign', name: 'alapihan-puutarha',    desc: 'Alapihan Puutarha – kasvihuoneen kasvikartta (a planting map of the greenhouse).', lang: 'HTML', url: 'https://github.com/kokkonendesign/alapihan-puutarha' },
+    { owner: 'kokkonendesign', name: 'portfolio',            desc: 'This work portfolio, built with Claude Code.', lang: 'HTML',       url: 'https://github.com/kokkonendesign/portfolio' },
+    { owner: 'kokkonendesign', name: 'ReRoute',              desc: 'Trip Rescue: a travel assistant for when a trip breaks. Epicenter Campfire hackathon prototype.', lang: 'Svelte', url: 'https://github.com/kokkonendesign/ReRoute' },
+    { owner: 'sinceai-lab',    name: 'apetit-ui',            desc: 'Analytical dashboard built during the SinceAI hackathon.', lang: 'TypeScript', url: 'https://github.com/sinceai-lab/apetit-ui' },
+    { owner: 'kokkonendesign', name: 'Prosp3ct-project',     desc: 'Prosp3ct is a tool to find potential client prospects from Reddit.', lang: 'JavaScript', url: 'https://github.com/kokkonendesign/Prosp3ct-project' }
+  ];
+  const colors = ['var(--teal)', 'var(--yellow)', '#F6EAD9', 'var(--aqua-btn)', 'var(--teal-soft)', '#FFF6B8'];
+  const langColors = { HTML: '#e34c26', Svelte: '#ff3e00', TypeScript: '#3178c6', JavaScript: '#e0c400' };
+  const ghIcon = '<svg class="repo-gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const deck = document.getElementById('deck');
+  const count = document.getElementById('deck-count');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  deck.innerHTML = repos.map((r, i) =>
+    '<a class="repo-card" href="' + esc(r.url) + '" target="_blank" rel="noopener" draggable="false" style="--c:' + colors[i % colors.length] + ';--l:' + (langColors[r.lang] || 'var(--taupe)') + '" aria-label="' + esc(r.name + ': ' + r.desc + ' Open on GitHub') + '">' +
+      ghIcon +
+      '<span class="repo-num">' + String(i + 1).padStart(2, '0') + ' / ' + String(repos.length).padStart(2, '0') + '</span>' +
+      '<span class="repo-owner">' + esc(r.owner) + ' /</span>' +
+      '<span class="repo-name">' + esc(r.name) + '</span>' +
+      '<span class="repo-desc">' + esc(r.desc) + '</span>' +
+      '<span class="repo-foot"><span class="repo-lang"><i></i>' + esc(r.lang) + '</span><span class="repo-go">View on GitHub &rarr;</span></span>' +
+    '</a>').join('');
+
+  let order = [...deck.children];            // order[0] is the card on top
+  let busy = false;
+
+  // where each card sits in the stack: the top card flat, the ones under it peeking out, fanned
+  const restTransform = depth => {
+    if (depth > 3) return 'translateY(42px) scale(0.85)';
+    const tilt = depth === 0 ? 0 : (depth % 2 ? -1 : 1) * (2 + depth * 1.5);
+    return 'translateY(' + depth * 14 + 'px) scale(' + (1 - depth * 0.05) + ') rotate(' + tilt + 'deg)';
+  };
+  const layout = () => {
+    order.forEach((c, d) => {
+      c.style.zIndex = String(order.length - d);
+      c.style.transform = restTransform(d);
+      c.style.opacity = d > 3 ? '0' : '1';
+      c.style.filter = d ? 'brightness(' + (1 - d * 0.04) + ')' : 'none';
+      c.classList.toggle('top', d === 0);
+      c.tabIndex = d === 0 ? 0 : -1;
+      c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+    });
+    count.textContent = (repos.findIndex(r => r.url === order[0].getAttribute('href')) + 1) + ' / ' + repos.length;
+  };
+
+  // the top card folds away to one side, then tucks in at the back of the deck
+  const next = (dir = -1) => {
+    if (busy) return; busy = true;
+    const card = order[0];
+    card.style.transform = 'translateX(' + dir * 125 + '%) translateY(-20px) rotate(' + dir * 22 + 'deg) rotateY(' + dir * -40 + 'deg)';
+    card.style.opacity = '0.9';
+    setTimeout(() => {
+      order.push(order.shift());
+      card.style.zIndex = '0';
+      layout();
+      busy = false;
+    }, reduce ? 0 : 280);
+  };
+  // the card at the back unfolds onto the top
+  const prev = () => {
+    if (busy) return; busy = true;
+    const card = order[order.length - 1];
+    card.classList.add('dragging');
+    card.style.zIndex = String(order.length + 1);
+    card.style.opacity = '1';
+    card.style.transform = 'translateX(125%) translateY(-20px) rotate(22deg) rotateY(-40deg)';
+    card.offsetWidth; // apply the start position before animating in
+    card.classList.remove('dragging');
+    order.unshift(order.pop());
+    layout();
+    setTimeout(() => { busy = false; }, reduce ? 0 : 280);
+  };
+
+  document.getElementById('deck-next').addEventListener('click', () => next(-1));
+  document.getElementById('deck-prev').addEventListener('click', prev);
+  deck.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); next(-1); order[0].focus(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); order[0].focus(); }
+  });
+
+  // drag / swipe the top card
+  let startX = 0, startY = 0, dx = 0, dragging = false, moved = false, pointerId = null;
+  deck.addEventListener('pointerdown', e => {
+    const card = e.target.closest('.repo-card');
+    if (!card || card !== order[0] || busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    startX = e.clientX; startY = e.clientY; dx = 0; dragging = true; moved = false; pointerId = e.pointerId;
+  });
+  deck.addEventListener('pointermove', e => {
+    if (!dragging || e.pointerId !== pointerId) return;
+    dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (!moved) {
+      if (Math.abs(dx) < 6) return;
+      if (Math.abs(dy) > Math.abs(dx)) { dragging = false; return; } // a vertical swipe scrolls the page
+      moved = true; order[0].classList.add('dragging');
+      try { deck.setPointerCapture(pointerId); } catch (err) {}
+    }
+    order[0].style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 14 + 'deg)';
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    const card = order[0];
+    card.classList.remove('dragging');
+    if (moved && Math.abs(dx) > deck.offsetWidth * 0.28) next(dx < 0 ? -1 : 1);
+    else if (moved) layout();
+  };
+  deck.addEventListener('pointerup', endDrag);
+  deck.addEventListener('pointercancel', () => { moved = false; endDrag(); layout(); });
+  // a drag shouldn't count as a tap that opens GitHub
+  deck.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+  layout();
 }
 </script>
 </body>
