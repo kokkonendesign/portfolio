@@ -112,7 +112,15 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ── ABOUT — copied verbatim from the Canva site ── */
-    .about { background: var(--white); display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; max-width: 900px; margin: 0 auto; padding-top: 8rem; padding-bottom: 8rem; }
+    .about { background: var(--white); display: grid; grid-template-columns: minmax(0, 1fr); max-width: 1240px; margin: 0 auto; padding-top: 5rem; padding-bottom: 5rem; }
+    /* full-width two-column layout: pitch on the left, services list on the right */
+    .about-text { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 5rem; align-items: start; }
+    .about-text > :not(.about-offers) { grid-column: 1; }
+    .about-text .about-cta { justify-self: start; }
+    .about-text .about-offers a { font-size: clamp(1.3rem, 2vw, 1.75rem); padding-top: 1.2rem; padding-bottom: 1.2rem; }
+    .about-text .section-heading { font-size: clamp(2.6rem, 5vw, 4.4rem); margin-bottom: 1.4rem; }
+    .about-text .about-offers { grid-column: 2; grid-row: 1 / span 5; align-self: center; margin-top: 0; max-width: none; }
+    @media (max-width: 900px) { .about-text { grid-template-columns: minmax(0, 1fr); } .about-text .about-offers { grid-column: 1; grid-row: auto; margin-top: 2.4rem; } }
     /* the whole pitch is set in the heading font, short and service-first */
     .about-text, .about-text * { font-family: 'KK Display', Georgia, 'Times New Roman', serif; font-weight: 400; }
     .about-pitch { font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.25; color: var(--taupe); max-width: 30rem; }
