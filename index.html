@@ -143,6 +143,12 @@
     .about-text .section-heading { color: var(--white); text-shadow: 4.00px 0.00px 0 #111, 3.86px 1.04px 0 #111, 3.46px 2.00px 0 #111, 2.83px 2.83px 0 #111, 2.00px 3.46px 0 #111, 1.04px 3.86px 0 #111, 0.00px 4.00px 0 #111, -1.04px 3.86px 0 #111, -2.00px 3.46px 0 #111, -2.83px 2.83px 0 #111, -3.46px 2.00px 0 #111, -3.86px 1.04px 0 #111, -4.00px 0.00px 0 #111, -3.86px -1.04px 0 #111, -3.46px -2.00px 0 #111, -2.83px -2.83px 0 #111, -2.00px -3.46px 0 #111, -1.04px -3.86px 0 #111, -0.00px -4.00px 0 #111, 1.04px -3.86px 0 #111, 2.00px -3.46px 0 #111, 2.83px -2.83px 0 #111, 3.46px -2.00px 0 #111, 3.86px -1.04px 0 #111, 2.00px 0.00px 0 #111, 1.85px 0.77px 0 #111, 1.41px 1.41px 0 #111, 0.77px 1.85px 0 #111, 0.00px 2.00px 0 #111, -0.77px 1.85px 0 #111, -1.41px 1.41px 0 #111, -1.85px 0.77px 0 #111, -2.00px 0.00px 0 #111, -1.85px -0.77px 0 #111, -1.41px -1.41px 0 #111, -0.77px -1.85px 0 #111, -0.00px -2.00px 0 #111, 0.77px -1.85px 0 #111, 1.41px -1.41px 0 #111, 1.85px -0.77px 0 #111; }
     .about-seeds { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
     .about-text { position: relative; z-index: 1; }
+    /* name + rotating hello, moved from the banner into the right column of the intro */
+    .about-text .about-hello { grid-column: 2; grid-row: 1 / span 3; align-self: center; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .about-text .about-hello .banner-nametag, .about-text .about-hello .banner-eyebrow, .about-text .about-hello .banner-tagline, .about-text .about-hello .hero-linkedin span { font-family: 'KK Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 700; }
+    .about-text .about-hello .banner-tagline { font-weight: 400; }
+    .about-text .about-hello .banner-name { font-size: clamp(3.4rem, 7vw, 6.5rem); }
+    @media (max-width: 900px) { .about-text .about-hello { grid-column: 1; grid-row: auto; margin-top: 3rem; } }
     .seed-float { position: absolute; display: block; }
     .seed-float svg { width: 100%; height: auto; display: block; overflow: visible; }
     .seed-float .hairs { fill: none; stroke: var(--white); stroke-width: 0.6; stroke-linecap: round; opacity: 0.95; }
@@ -403,13 +409,6 @@
     <img class="flower" src="assets/img/dandelion-flower.svg" alt="" width="257" height="259" decoding="async" />
     <img class="stem" src="assets/img/dandelion-stem.png" alt="" width="125" height="900" decoding="async" />
   </div>
-  <div id="hero-content">
-    <p class="banner-nametag">Katariina Kokkonen</p>
-    <p class="banner-eyebrow">Marketing Manager</p>
-    <h2 class="banner-name"><span id="greeting">Hello</span></h2>
-    <p class="banner-tagline">Welcome to my page</p>
-    <a class="pill pill-white hero-linkedin" href="https://www.linkedin.com/in/katariinakokkonen/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
-  </div>
 </div>
 
 <!-- ABOUT — copied verbatim from the Canva site, photos included -->
@@ -432,6 +431,13 @@
     <h1 class="section-heading"><span class="scribble">Stuck<svg class="scribble-ring" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 20 C 70 4, 150 4, 186 26 C 204 40, 194 70, 150 80 C 105 90, 40 86, 14 66 C -4 50, 8 26, 44 16 C 70 9, 110 8, 132 12"/></svg></span> with your<br />marketing projects?</h1>
     <p class="about-pitch">I turn your marketing wishes into finished work: on time, on brand and ready to share. 👀</p>
     <p class="about-sub">7+ years of experience in various complex industries.</p>
+    <div class="about-hello">
+      <p class="banner-nametag">Katariina Kokkonen</p>
+      <p class="banner-eyebrow">Marketing Manager</p>
+      <h2 class="banner-name"><span id="greeting">Hello</span></h2>
+      <p class="banner-tagline">Welcome to my page</p>
+      <a class="pill pill-white hero-linkedin" href="https://www.linkedin.com/in/katariinakokkonen/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+    </div>
   </div>
 </section>
 
