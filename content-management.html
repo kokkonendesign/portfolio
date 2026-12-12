@@ -240,5 +240,18 @@
 })();
 </script>
 
+<script>
+/* ── Videos: only download and play the ones near the screen, pause the rest ── */
+{
+  const vids = document.querySelectorAll('video[data-autoplay]');
+  const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
+  if ('IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver(entries => {
+      for (const e of entries) e.isIntersecting ? play(e.target) : e.target.pause();
+    }, { rootMargin: '200px 0px' });
+    vids.forEach(v => videoObserver.observe(v));
+  } else vids.forEach(play);
+}
+</script>
 </body>
 </html>
