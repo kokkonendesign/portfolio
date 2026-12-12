@@ -112,7 +112,7 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ── ABOUT — copied verbatim from the Canva site ── */
-    .about { background: var(--white); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 360px); gap: 7rem; align-items: center; max-width: 1200px; margin: 0 auto; padding-top: 8rem; padding-bottom: 8rem; }
+    .about { background: var(--white); display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; max-width: 900px; margin: 0 auto; padding-top: 8rem; padding-bottom: 8rem; }
     /* the whole pitch is set in the heading font, short and service-first */
     .about-text, .about-text * { font-family: 'KK Display', Georgia, 'Times New Roman', serif; font-weight: 400; }
     .about-pitch { font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.25; color: var(--taupe); max-width: 30rem; }
@@ -269,6 +269,13 @@
     .contact-value { color: #6d6d6d; font-size: 1rem; }
     .contact-value a { color: #6d6d6d; text-decoration: underline; }
     .contact-value a:hover { color: var(--white); }
+    .contact-intro { display: flex; align-items: center; gap: 1.8rem; margin: -1.5rem 0 3rem; max-width: 36rem; }
+    .contact-portrait { flex: none; width: 150px; aspect-ratio: 506 / 483;
+      -webkit-mask-image: url('assets/img/portrait-mask.svg'); mask-image: url('assets/img/portrait-mask.svg');
+      -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
+    .contact-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; display: block; }
+    .contact-intro p { color: var(--taupe); font-size: 1.05rem; line-height: 1.65; }
+    @media (max-width: 560px) { .contact-intro { flex-direction: column; align-items: flex-start; gap: 1.2rem; } .contact-portrait { width: 130px; } }
     .contact-form { display: flex; flex-direction: column; gap: 1rem; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
@@ -369,14 +376,6 @@
       <li><a href="#contact"><span>04</span>Marketing Strategy</a><div class="about-desc"><p>Need a clear plan before you start? I help you decide who to reach, which channels to use and what to say, and set up the tracking to see what works.</p></div></li>
     </ul>
     <a class="about-cta" href="#contact">Let's work together &rarr;</a>
-  </div>
-  <div class="about-media reveal">
-    <div class="about-photo">
-      <img class="sea" src="assets/img/about-sea.jpg" alt="Katariina by the sea in Lagos, Portugal" width="739" decoding="async" />
-    </div>
-    <div class="about-portrait">
-      <img src="assets/img/about-portrait.jpg" alt="Portrait of Katariina Kokkonen" width="540" height="720" decoding="async" />
-    </div>
   </div>
 </section>
 
@@ -567,6 +566,10 @@
 <section class="contact" id="contact">
   <div class="reveal">
     <h2 class="contact-heading">Did this convince you? Get in touch with me, and let's chat!</h2>
+    <div class="contact-intro">
+      <div class="contact-portrait"><img src="assets/img/about-portrait.jpg" alt="Portrait of Katariina Kokkonen" width="540" height="720" loading="lazy" decoding="async" /></div>
+      <p>Hi, I'm Kata, a Finnish marketing professional with 7+ years of project and marketing management experience in B2B and B2C, from FMCG to SaaS and tech. I'm proactive, independent and a person of many hats, who loves trying out new AI tools.</p>
+    </div>
     <div class="contact-details">
       <div>
         <p class="contact-label">Email</p>
