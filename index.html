@@ -142,14 +142,23 @@
     .about-text .section-heading { width: calc(100% / 0.84); transform: scaleX(0.84); transform-origin: left top; }
     .about-text .section-heading { color: var(--white); text-shadow: 4.00px 0.00px 0 #111, 3.86px 1.04px 0 #111, 3.46px 2.00px 0 #111, 2.83px 2.83px 0 #111, 2.00px 3.46px 0 #111, 1.04px 3.86px 0 #111, 0.00px 4.00px 0 #111, -1.04px 3.86px 0 #111, -2.00px 3.46px 0 #111, -2.83px 2.83px 0 #111, -3.46px 2.00px 0 #111, -3.86px 1.04px 0 #111, -4.00px 0.00px 0 #111, -3.86px -1.04px 0 #111, -3.46px -2.00px 0 #111, -2.83px -2.83px 0 #111, -2.00px -3.46px 0 #111, -1.04px -3.86px 0 #111, -0.00px -4.00px 0 #111, 1.04px -3.86px 0 #111, 2.00px -3.46px 0 #111, 2.83px -2.83px 0 #111, 3.46px -2.00px 0 #111, 3.86px -1.04px 0 #111, 2.00px 0.00px 0 #111, 1.85px 0.77px 0 #111, 1.41px 1.41px 0 #111, 0.77px 1.85px 0 #111, 0.00px 2.00px 0 #111, -0.77px 1.85px 0 #111, -1.41px 1.41px 0 #111, -1.85px 0.77px 0 #111, -2.00px 0.00px 0 #111, -1.85px -0.77px 0 #111, -1.41px -1.41px 0 #111, -0.77px -1.85px 0 #111, -0.00px -2.00px 0 #111, 0.77px -1.85px 0 #111, 1.41px -1.41px 0 #111, 1.85px -0.77px 0 #111; }
     .about-seeds { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-    .about-text { position: relative; z-index: 1; }
+    .about-text { position: relative; z-index: 1; grid-template-rows: auto auto auto 1fr; }
     /* name + rotating hello, moved from the banner into the right column of the intro */
-    .about-text .about-hello { grid-column: 2; grid-row: 1 / span 3; align-self: center; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .about-text .about-hello { grid-column: 2; grid-row: 1 / span 4; align-self: center; text-align: center; display: flex; flex-direction: column; align-items: center; }
     .about-text .about-hello .banner-nametag, .about-text .about-hello .banner-eyebrow, .about-text .about-hello .banner-tagline, .about-text .about-hello .hero-linkedin span { font-family: 'Archivo', 'KK Sans', sans-serif; font-weight: 600; font-stretch: 88%; font-variation-settings: 'wdth' 88; }
     .about-text .about-hello .banner-tagline { font-weight: 500; margin-top: 0.2rem; }
     .about-text .about-hello .banner-eyebrow { margin-bottom: 0; }
     .about-text .about-hello .banner-name { font-size: clamp(3.4rem, 7vw, 6.5rem); }
-    @media (max-width: 900px) { .about-text .about-hello { grid-column: 1; grid-row: auto; margin-top: 3rem; } }
+    /* dandelion from the banner, now holding the name in black */
+    .hello-dandelion { position: relative; width: clamp(240px, 28vw, 340px); padding-bottom: 150px; }
+    .hello-dandelion .flower { display: block; width: 100%; height: auto; position: relative; z-index: 2; }
+    .hello-dandelion .stem { position: absolute; top: 48%; left: 43.5%; width: 13%; height: 260px; transform: rotate(-22deg); transform-origin: top center; object-fit: fill; z-index: 1; }
+    .hello-dandelion .hello-label { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; aspect-ratio: 257 / 259; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 18%; }
+    .about-text .about-hello .hello-label p { color: #111111; margin: 0; line-height: 1.15; }
+    .about-text .about-hello .hello-label .banner-nametag { font-size: clamp(1rem, 1.6vw, 1.3rem); font-weight: 700; letter-spacing: 0.02em; }
+    .about-text .about-hello .hello-label .banner-eyebrow { font-size: clamp(0.62rem, 0.85vw, 0.75rem); letter-spacing: 0.22em; margin-top: 0.35rem; }
+    .about-text .about-hello .hero-linkedin { position: relative; z-index: 3; margin-top: 0; }
+    @media (max-width: 900px) { .about-text { grid-template-rows: none; } .about-text .about-hello { grid-column: 1; grid-row: auto; margin-top: 3rem; justify-self: center; } }
     .seed-float { position: absolute; display: block; }
     .seed-float svg { width: 100%; height: auto; display: block; overflow: visible; }
     .seed-float .hairs { fill: none; stroke: var(--white); stroke-width: 0.6; stroke-linecap: round; opacity: 0.95; }
@@ -404,13 +413,6 @@
   <a href="#contact"      onclick="closeMobile()">Contact</a>
 </div>
 
-<!-- HERO — teal Canva palette, dandelion design, rotating hellos -->
-<div id="hero-wrap">
-  <div class="dandelion" aria-hidden="true">
-    <img class="flower" src="assets/img/dandelion-flower.svg" alt="" width="257" height="259" decoding="async" />
-    <img class="stem" src="assets/img/dandelion-stem.png" alt="" width="125" height="900" decoding="async" />
-  </div>
-</div>
 
 <!-- ABOUT — copied verbatim from the Canva site, photos included -->
 <!-- NAV — sits on white, right above the "Stuck" intro -->
@@ -433,8 +435,14 @@
     <p class="about-pitch">I turn your marketing wishes into finished work: on time, on brand and ready to share. 👀</p>
     <p class="about-sub">7+ years of experience in various complex industries.</p>
     <div class="about-hello">
-      <p class="banner-nametag">Katariina Kokkonen</p>
-      <p class="banner-eyebrow">Marketing Manager</p>
+      <div class="hello-dandelion">
+        <img class="stem" src="assets/img/dandelion-stem.png" alt="" width="125" height="900" decoding="async" aria-hidden="true" />
+        <img class="flower" src="assets/img/dandelion-flower.svg" alt="" width="257" height="259" decoding="async" aria-hidden="true" />
+        <div class="hello-label">
+          <p class="banner-nametag">Katariina Kokkonen</p>
+          <p class="banner-eyebrow">Marketing Manager</p>
+        </div>
+      </div>
       <a class="pill pill-white hero-linkedin" href="https://www.linkedin.com/in/katariinakokkonen/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
     </div>
   </div>
@@ -922,23 +930,13 @@ function closeMobile() { document.getElementById('mobileMenu').classList.remove(
 }
 </script>
 <script>
-/* ── Pencil circle around "Stuck": draws itself as you scroll the section into view, like a video scrubbing forward ── */
+/* ── Pencil circle around "Stuck": the intro is now the top of the page, so the circle draws itself once, shortly after load ── */
 {
   const path = document.querySelector('.scribble-ring path');
   if (path && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const ring = path.closest('svg');
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = ring.getBoundingClientRect(), vh = innerHeight;
-      // empty before you scroll; fully drawn once the word reaches about a third from the top of the screen
-      const end = Math.max(240, r.top + scrollY - vh * 0.35);
-      const p = Math.min(1, Math.max(0, scrollY / end));
-      path.style.strokeDashoffset = String(1 - p);
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', update);
-    update();
+    path.style.strokeDashoffset = '1';
+    path.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.6,.1,.3,1)';
+    setTimeout(() => { path.style.strokeDashoffset = '0'; }, 600);
   }
 }
 </script>
