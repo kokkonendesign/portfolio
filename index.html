@@ -117,14 +117,14 @@
     /* ── ABOUT — copied verbatim from the Canva site ── */
     .about { background: var(--white); display: grid; grid-template-columns: minmax(0, 1fr); max-width: 1240px; margin: 0 auto; padding-top: 5rem; padding-bottom: 5rem; }
     /* full-width two-column layout: pitch on the left, services list on the right */
-    .about-text { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 5rem; align-items: start; }
+    .about-text { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 5rem; align-items: start; }
     .about-text > :not(.about-offers) { grid-column: 1; }
     .about-text .about-cta { justify-self: start; }
     .about-text .about-offers a { font-size: clamp(1.3rem, 2vw, 1.75rem); padding-top: 1.2rem; padding-bottom: 1.2rem; }
     .about-text .section-heading { font-size: clamp(2.6rem, 5vw, 4.4rem); margin-bottom: 1.4rem; }
     .about-text .about-offers { grid-column: 2; grid-row: 1 / span 5; align-self: center; margin-top: 0; max-width: none; }
     /* opening section: Limelight for the headline only */
-    .about-text .section-heading { font-family: 'Limelight', 'KK Display', Georgia, serif; line-height: 1.08; font-size: clamp(2.3rem, 4vw, 3.6rem); }
+    .about-text .section-heading { font-family: 'Limelight', 'KK Display', Georgia, serif; font-size: clamp(2.6rem, 5.2vw, 4.7rem); line-height: 0.95; letter-spacing: -0.04em; word-spacing: 0.08em; -webkit-text-stroke: 0.035em currentColor; paint-order: stroke fill; margin-bottom: 2rem; }
     @media (max-width: 900px) { .about-text { grid-template-columns: minmax(0, 1fr); } .about-text .about-offers { grid-column: 1; grid-row: auto; margin-top: 2.4rem; } }
     /* the whole pitch is set in the heading font, short and service-first */
     .about-text, .about-text * { font-family: 'KK Display', Georgia, 'Times New Roman', serif; font-weight: 400; }
@@ -379,7 +379,7 @@
 <!-- ABOUT — copied verbatim from the Canva site, photos included -->
 <section class="about" id="about">
   <div class="about-text reveal">
-    <h1 class="section-heading">Stuck with your marketing projects?</h1>
+    <h1 class="section-heading">Stuck with your<br />marketing projects?</h1>
     <p class="about-pitch">I turn your marketing wishes into finished work: on time, on brand and ready to share.</p>
     <p class="about-sub">7+ years of experience in various complex industries.</p>
     <ul class="about-offers">
