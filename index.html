@@ -142,23 +142,27 @@
     .about-text .section-heading { width: calc(100% / 0.84); transform: scaleX(0.84); transform-origin: left top; }
     .about-text .section-heading { color: var(--white); text-shadow: 4.00px 0.00px 0 #111, 3.86px 1.04px 0 #111, 3.46px 2.00px 0 #111, 2.83px 2.83px 0 #111, 2.00px 3.46px 0 #111, 1.04px 3.86px 0 #111, 0.00px 4.00px 0 #111, -1.04px 3.86px 0 #111, -2.00px 3.46px 0 #111, -2.83px 2.83px 0 #111, -3.46px 2.00px 0 #111, -3.86px 1.04px 0 #111, -4.00px 0.00px 0 #111, -3.86px -1.04px 0 #111, -3.46px -2.00px 0 #111, -2.83px -2.83px 0 #111, -2.00px -3.46px 0 #111, -1.04px -3.86px 0 #111, -0.00px -4.00px 0 #111, 1.04px -3.86px 0 #111, 2.00px -3.46px 0 #111, 2.83px -2.83px 0 #111, 3.46px -2.00px 0 #111, 3.86px -1.04px 0 #111, 2.00px 0.00px 0 #111, 1.85px 0.77px 0 #111, 1.41px 1.41px 0 #111, 0.77px 1.85px 0 #111, 0.00px 2.00px 0 #111, -0.77px 1.85px 0 #111, -1.41px 1.41px 0 #111, -1.85px 0.77px 0 #111, -2.00px 0.00px 0 #111, -1.85px -0.77px 0 #111, -1.41px -1.41px 0 #111, -0.77px -1.85px 0 #111, -0.00px -2.00px 0 #111, 0.77px -1.85px 0 #111, 1.41px -1.41px 0 #111, 1.85px -0.77px 0 #111; }
     .about-seeds { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-    .about-text { position: relative; z-index: 1; grid-template-rows: auto auto auto 1fr; }
+    .about-text { position: relative; z-index: 1; grid-template-rows: auto auto auto auto 1fr; }
     /* name + rotating hello, moved from the banner into the right column of the intro */
-    .about-text .about-hello { grid-column: 2; grid-row: 1 / span 4; align-self: center; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .about-text .about-hello { grid-column: 2; grid-row: 1 / span 5; align-self: center; text-align: center; display: flex; flex-direction: column; align-items: center; }
     .about-text .about-hello .banner-nametag, .about-text .about-hello .banner-eyebrow, .about-text .about-hello .banner-tagline, .about-text .about-hello .hero-linkedin span { font-family: 'Archivo', 'KK Sans', sans-serif; font-weight: 600; font-stretch: 88%; font-variation-settings: 'wdth' 88; }
     .about-text .about-hello .banner-tagline { font-weight: 500; margin-top: 0.2rem; }
     .about-text .about-hello .banner-eyebrow { margin-bottom: 0; }
     .about-text .about-hello .banner-name { font-size: clamp(3.4rem, 7vw, 6.5rem); }
     /* dandelion from the banner, now holding the name in black */
-    .hello-dandelion { position: relative; width: clamp(240px, 28vw, 340px); padding-bottom: 150px; }
+    .hello-dandelion { position: relative; width: clamp(240px, 28vw, 340px); padding-bottom: 170px; }
     .hello-dandelion .flower { display: block; width: 100%; height: auto; position: relative; z-index: 2; }
-    .hello-dandelion .stem { position: absolute; top: 48%; left: 43.5%; width: 13%; height: 260px; transform: rotate(-22deg); transform-origin: top center; object-fit: fill; z-index: 1; }
+    .hello-dandelion .stem { position: absolute; top: 48%; left: 43.5%; width: 13%; height: 520px; transform: rotate(-22deg); transform-origin: top center; object-fit: fill; z-index: 1; }
     .hello-dandelion .hello-label { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; aspect-ratio: 257 / 259; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 18%; }
     .about-text .about-hello .hello-label p { color: #111111; margin: 0; line-height: 1.15; }
     .about-text .about-hello .hello-label .banner-nametag { font-size: clamp(1rem, 1.6vw, 1.3rem); font-weight: 700; letter-spacing: 0.02em; }
     .about-text .about-hello .hello-label .banner-eyebrow { font-size: clamp(0.62rem, 0.85vw, 0.75rem); letter-spacing: 0.22em; margin-top: 0.35rem; }
-    .about-text .about-hello .hero-linkedin { position: relative; z-index: 3; margin-top: 0; }
-    @media (max-width: 900px) { .about-text { grid-template-rows: none; } .about-text .about-hello { grid-column: 1; grid-row: auto; margin-top: 3rem; justify-self: center; } }
+    /* stem runs into the bottom edge of the turquoise section, which clips it */
+    .about { padding-bottom: 0; }
+    .about-text .about-hello { align-self: end; }
+    .about-text .about-linkedin { justify-self: start; margin-top: 1.8rem; margin-bottom: 4rem; font-family: 'Archivo', 'KK Sans', sans-serif; }
+    .about-text .about-linkedin span { font-family: 'Archivo', 'KK Sans', sans-serif; font-weight: 600; }
+    @media (max-width: 900px) { .about-text { grid-template-rows: none; } .about-text .about-linkedin { margin-bottom: 0; } .about-text .about-hello { grid-column: 1; grid-row: auto; margin-top: 3rem; justify-self: center; } }
     .seed-float { position: absolute; display: block; }
     .seed-float svg { width: 100%; height: auto; display: block; overflow: visible; }
     .seed-float .hairs { fill: none; stroke: var(--white); stroke-width: 0.6; stroke-linecap: round; opacity: 0.95; }
@@ -434,6 +438,7 @@
     <h1 class="section-heading"><span class="scribble">Stuck<svg class="scribble-ring" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 20 C 70 4, 150 4, 186 26 C 204 40, 194 70, 150 80 C 105 90, 40 86, 14 66 C -4 50, 8 26, 44 16 C 70 9, 110 8, 132 12"/></svg></span> with your<br />marketing projects?</h1>
     <p class="about-pitch">I turn your marketing wishes into finished work: on time, on brand and ready to share. 👀</p>
     <p class="about-sub">7+ years of experience in various complex industries.</p>
+    <a class="pill pill-white hero-linkedin about-linkedin" href="https://www.linkedin.com/in/katariinakokkonen/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
     <div class="about-hello">
       <div class="hello-dandelion">
         <img class="stem" src="assets/img/dandelion-stem.png" alt="" width="125" height="900" decoding="async" aria-hidden="true" />
@@ -443,7 +448,6 @@
           <p class="banner-eyebrow">Marketing Manager</p>
         </div>
       </div>
-      <a class="pill pill-white hero-linkedin" href="https://www.linkedin.com/in/katariinakokkonen/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
     </div>
   </div>
 </section>
