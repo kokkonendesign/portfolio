@@ -145,8 +145,9 @@
     .about-text { position: relative; z-index: 1; }
     /* name + rotating hello, moved from the banner into the right column of the intro */
     .about-text .about-hello { grid-column: 2; grid-row: 1 / span 3; align-self: center; text-align: center; display: flex; flex-direction: column; align-items: center; }
-    .about-text .about-hello .banner-nametag, .about-text .about-hello .banner-eyebrow, .about-text .about-hello .banner-tagline, .about-text .about-hello .hero-linkedin span { font-family: 'KK Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 700; }
-    .about-text .about-hello .banner-tagline { font-weight: 400; }
+    .about-text .about-hello .banner-nametag, .about-text .about-hello .banner-eyebrow, .about-text .about-hello .banner-tagline, .about-text .about-hello .hero-linkedin span { font-family: 'Archivo', 'KK Sans', sans-serif; font-weight: 600; font-stretch: 88%; font-variation-settings: 'wdth' 88; }
+    .about-text .about-hello .banner-tagline { font-weight: 500; margin-top: 0.2rem; }
+    .about-text .about-hello .banner-eyebrow { margin-bottom: 0; }
     .about-text .about-hello .banner-name { font-size: clamp(3.4rem, 7vw, 6.5rem); }
     @media (max-width: 900px) { .about-text .about-hello { grid-column: 1; grid-row: auto; margin-top: 3rem; } }
     .seed-float { position: absolute; display: block; }
@@ -434,7 +435,6 @@
     <div class="about-hello">
       <p class="banner-nametag">Katariina Kokkonen</p>
       <p class="banner-eyebrow">Marketing Manager</p>
-      <h2 class="banner-name"><span id="greeting">Hello</span></h2>
       <p class="banner-tagline">Welcome to my page</p>
       <a class="pill pill-white hero-linkedin" href="https://www.linkedin.com/in/katariinakokkonen/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
     </div>
@@ -707,21 +707,6 @@
 </footer>
 
 <script>
-/* ── Rotating greeting ── */
-(function () {
-  const greetings = ['Hello', 'Hei', 'Hej', 'Привет', '你好', 'Hola', 'Bonjour', 'Hallo', 'Olá', 'Guten Tag'];
-  const el = document.getElementById('greeting');
-  let i = 0;
-  setInterval(() => {
-    el.classList.add('fade');
-    setTimeout(() => {
-      i = (i + 1) % greetings.length;
-      el.textContent = greetings[i];
-      el.classList.remove('fade');
-    }, 500);
-  }, 3000);
-})();
-
 /* ── Logo marquee: measure one set's real width and clone enough copies to fill the viewport, so there's no empty stretch before the loop catches up ── */
 (function () {
   const marquee = document.querySelector('.marquee');
