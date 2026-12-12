@@ -142,18 +142,18 @@
     .about-text { position: relative; z-index: 1; }
     .seed-float { position: absolute; display: block; }
     .seed-float svg { width: 100%; height: auto; display: block; overflow: visible; }
-    .seed-float .hairs { fill: none; stroke: var(--taupe); stroke-width: 0.55; stroke-linecap: round; opacity: 0.55; }
-    .seed-float .beak { fill: none; stroke: var(--taupe); stroke-width: 0.8; opacity: 0.6; }
-    .seed-float .seed, .seed-float .hub { fill: var(--taupe); opacity: 0.7; }
-    .seed-1 { width: 120px; right: 4%; top: 6%; transform: rotate(18deg); animation: seed-drift 11s ease-in-out infinite alternate; }
-    .seed-2 { width: 70px; left: 46%; top: 58%; transform: rotate(-24deg); animation: seed-drift 14s ease-in-out -4s infinite alternate; opacity: 0.8; }
-    .seed-3 { width: 46px; right: 30%; bottom: 6%; transform: rotate(40deg); animation: seed-drift 9s ease-in-out -2s infinite alternate; opacity: 0.6; }
+    .seed-float .hairs { fill: none; stroke: var(--white); stroke-width: 0.6; stroke-linecap: round; opacity: 0.95; }
+    .seed-float .beak { fill: none; stroke: var(--white); stroke-width: 0.9; opacity: 0.95; }
+    .seed-float .seed, .seed-float .hub { fill: var(--white); opacity: 1; }
+    .seed-1 { width: 220px; right: 5%; top: 6%; transform: rotate(18deg); animation: seed-drift 11s ease-in-out infinite alternate; }
+    .seed-2 { width: 130px; left: 46%; top: 48%; transform: rotate(-24deg); animation: seed-drift 14s ease-in-out -4s infinite alternate; opacity: 0.8; }
+    .seed-3 { width: 90px; right: 28%; bottom: 6%; transform: rotate(40deg); animation: seed-drift 9s ease-in-out -2s infinite alternate; opacity: 0.6; }
     @keyframes seed-drift {
       0%   { translate: 0 0; rotate: -6deg; }
       50%  { translate: -14px 10px; rotate: 5deg; }
       100% { translate: 8px 22px; rotate: -2deg; }
     }
-    @media (max-width: 900px) { .seed-1 { width: 80px; right: 2%; top: 2%; } .seed-2 { display: none; } .seed-3 { right: 6%; bottom: 3%; } }
+    @media (max-width: 900px) { .seed-1 { width: 120px; right: 2%; top: 2%; } .seed-2 { display: none; } .seed-3 { right: 6%; bottom: 3%; } }
     @media (prefers-reduced-motion: reduce) { .seed-float { animation: none; } }
     @media (max-width: 900px) { .about-text { grid-template-columns: minmax(0, 1fr); } .about-text .about-offers { grid-column: 1; grid-row: auto; margin-top: 2.4rem; } }
     /* the whole pitch is set in the heading font, short and service-first */
